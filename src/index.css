@@ -1,0 +1,422 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  /* Dark theme palette for transit app */
+  --background: 222 47% 9%;
+  --foreground: 213 31% 91%;
+  --border: 216 34% 17%;
+  --card: 222 44% 12%;
+  --card-foreground: 213 31% 91%;
+  --card-border: 216 34% 18%;
+  --sidebar: 222 47% 9%;
+  --sidebar-foreground: 213 31% 91%;
+  --sidebar-border: 216 34% 17%;
+  --sidebar-primary: 45 93% 55%;
+  --sidebar-primary-foreground: 26 83% 14%;
+  --sidebar-accent: 222 44% 15%;
+  --sidebar-accent-foreground: 213 31% 91%;
+  --sidebar-ring: 45 93% 55%;
+  --popover: 222 44% 12%;
+  --popover-foreground: 213 31% 91%;
+  --popover-border: 216 34% 18%;
+  --primary: 45 93% 55%;
+  --primary-foreground: 26 83% 14%;
+  --secondary: 222 44% 18%;
+  --secondary-foreground: 213 31% 91%;
+  --muted: 223 47% 14%;
+  --muted-foreground: 215 20% 55%;
+  --accent: 222 44% 15%;
+  --accent-foreground: 213 31% 91%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 210 40% 98%;
+  --input: 216 34% 22%;
+  --ring: 45 93% 55%;
+  --chart-1: 45 93% 55%;
+  --chart-2: 142 71% 45%;
+  --chart-3: 217 91% 60%;
+  --chart-4: 312 70% 56%;
+  --chart-5: 22 100% 65%;
+
+  --app-font-sans: 'Inter', 'system-ui', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: 0.75rem;
+
+  --shadow-2xs: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-xs: 0 1px 3px rgba(0,0,0,0.35);
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.35);
+  --shadow: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-md: 0 6px 18px rgba(0,0,0,0.45);
+  --shadow-lg: 0 12px 30px rgba(0,0,0,0.5);
+  --shadow-xl: 0 20px 48px rgba(0,0,0,0.55);
+  --shadow-2xl: 0 28px 64px rgba(0,0,0,0.6);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --primary-border: hsl(var(--primary));
+  --secondary-border: hsl(var(--secondary));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply font-sans antialiased bg-background text-foreground; }
+}
+
+/* ===========================
+   APP SHELL
+=========================== */
+.app-shell {
+  background: linear-gradient(160deg, hsl(222, 47%, 9%) 0%, hsl(220, 40%, 11%) 100%);
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+.navbar {
+  background: rgba(15, 20, 40, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ===========================
+   HOME PAGE
+=========================== */
+.home-page {
+  background: linear-gradient(160deg, hsl(222, 60%, 13%) 0%, hsl(218, 50%, 8%) 60%, hsl(220, 45%, 11%) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.map-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    /* Road grid pattern */
+    linear-gradient(rgba(250, 204, 21, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 204, 21, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+  z-index: 0;
+}
+
+.map-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(250, 204, 21, 0.06) 0%, transparent 70%);
+}
+
+/* ===========================
+   SEARCH CARD
+=========================== */
+.search-card {
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+}
+
+/* ===========================
+   FIND BUTTON
+=========================== */
+.find-btn {
+  background: linear-gradient(135deg, #FACC15 0%, #F59E0B 100%);
+  color: #1a1200;
+  font-weight: 800;
+  box-shadow: 0 4px 20px rgba(250, 204, 21, 0.4);
+  transition: all 0.2s ease;
+}
+
+.find-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FDE047 0%, #FACC15 100%);
+  box-shadow: 0 6px 28px rgba(250, 204, 21, 0.55);
+  transform: translateY(-1px);
+}
+
+.find-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 12px rgba(250, 204, 21, 0.35);
+}
+
+/* ===========================
+   QUICK ROUTE BUTTONS
+=========================== */
+.quick-route-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75);
+  backdrop-filter: blur(8px);
+}
+
+.quick-route-btn:hover {
+  background: rgba(250, 204, 21, 0.15);
+  border-color: rgba(250, 204, 21, 0.35);
+  color: #FACC15;
+}
+
+/* ===========================
+   BUS LIST PAGE
+=========================== */
+.bus-list-page {
+  background: linear-gradient(160deg, hsl(222, 47%, 9%) 0%, hsl(220, 40%, 11%) 100%);
+}
+
+/* ===========================
+   HEADER
+=========================== */
+.bus-list-header {
+  background: rgba(15, 20, 40, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  color: white;
+}
+
+.back-btn {
+  color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.08);
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.14);
+  color: white;
+}
+
+/* ===========================
+   BUS CARDS
+=========================== */
+.bus-card {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.07) !important;
+  backdrop-filter: blur(8px);
+}
+
+.bus-card:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(250, 204, 21, 0.25) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* ===========================
+   BUS DETAILS PAGE
+=========================== */
+.bus-details-page {
+  background: linear-gradient(160deg, hsl(222, 47%, 9%) 0%, hsl(220, 40%, 11%) 100%);
+}
+
+/* ===========================
+   SPINNER
+=========================== */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0,0,0,0.2);
+  border-top-color: rgba(0,0,0,0.7);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes busGlow {
+  0%, 100% { box-shadow: 0 2px 10px rgba(251,191,36,0.5); }
+  50% { box-shadow: 0 2px 20px rgba(251,191,36,0.9); }
+}
+
+/* ===========================
+   LOGIN PAGE
+=========================== */
+.login-page {
+  background: linear-gradient(160deg, hsl(222, 60%, 13%) 0%, hsl(218, 50%, 8%) 60%, hsl(220, 45%, 11%) 100%);
+}
+
+.login-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ===========================
+   ADMIN / USER PAGES
+=========================== */
+.admin-page, .user-page {
+  background: linear-gradient(160deg, hsl(222, 47%, 9%) 0%, hsl(218, 42%, 10%) 100%);
+}
+
+.admin-header {
+  background: rgba(15, 20, 40, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: white;
+}
+
+.admin-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.admin-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.75rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: white;
+  font-size: 0.875rem;
+  transition: border-color 0.15s;
+  outline: none;
+}
+
+.admin-input::placeholder { color: rgba(255,255,255,0.28); }
+.admin-input:focus { border-color: rgba(251,191,36,0.5); }
+
+/* ===========================
+   LEAFLET OVERRIDES
+=========================== */
+.leaflet-container {
+  font-family: inherit;
+  background: hsl(222, 47%, 9%);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+.leaflet-control-zoom a {
+  color: #374151 !important;
+}
+
+/* ===========================
+   UTILITIES
+=========================== */
+@layer utilities {
+  input[type="search"]::-webkit-search-cancel-button { @apply hidden; }
+
+  .no-default-hover-elevate {}
+  .no-default-active-elevate {}
+
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before { background-color: var(--elevate-2); }
+  .border.toggle-elevate::before { inset: -1px; }
+
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after { background-color: var(--elevate-1); }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after { background-color: var(--elevate-2); }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after { inset: -1px; }
+}
